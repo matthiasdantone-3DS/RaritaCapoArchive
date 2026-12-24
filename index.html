@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Rarita Capo Archive: scopri quanto e raro un capo vintage o archive e il suo prezzo di mercato.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Rarità Capo Archive</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">RCA</span>
+    <span class="title">Rarità Capo Archive</span>
+  </div>
+  <nav class="nav">
+    <button class="navbtn active" data-view="evaluate">Valuta</button>
+    <button class="navbtn" data-view="catalog">Catalogo</button>
+    <button class="navbtn" data-view="account">Account</button>
+  </nav>
+</header>
+
+<main class="container">
+  <!-- VALUTA -->
+  <section id="view-evaluate" class="view active">
+    <h1>Quanto è raro il tuo capo?</h1>
+    <p class="lead">Inserisci i dettagli del capo vintage o archive: otterrai un livello di rarità, un prezzo stimato e consigli su dove cercarlo o venderlo.</p>
+
+    <form id="evalForm" class="card">
+      <div class="row">
+        <label>Brand
+          <select id="brand" required></select>
+        </label>
+        <label>Categoria
+          <select id="category" required></select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Era / Anno
+          <select id="era" required></select>
+        </label>
+        <label>Condizione
+          <select id="condition" required></select>
+        </label>
+      </div>
+      <label>Parole chiave (es. "box logo", "tabi", "shadow project")
+        <input id="keywords" type="text" placeholder="opzionale">
+      </label>
+      <fieldset class="specials">
+        <legend>Caratteristiche speciali</legend>
+        <div id="specialsBox" class="checks"></div>
+      </fieldset>
+      <button type="submit" class="primary">Valuta capo</button>
+    </form>
+
+    <div id="result" class="card result hidden">
+      <div class="result-head">
+        <div>
+          <div class="label">Livello di rarità</div>
+          <div id="rarityLevel" class="rarity"></div>
+        </div>
+        <div class="score">
+          <div class="label">Punteggio</div>
+          <div id="rarityScore" class="scorenum"></div>
+        </div>
+      </div>
+      <div class="bar"><div id="rarityBar" class="barfill"></div></div>
+
+      <div class="pricebox">
+        <div class="label">Prezzo stimato (mercato)</div>
+        <div id="priceRange" class="price"></div>
+        <div id="priceMid" class="pricemid"></div>
+      </div>
+
+      <div class="details">
+        <h3>Dettagli</h3>
+        <ul id="detailsList"></ul>
+      </div>
+
+      <div class="advice">
+        <h3>Consigli</h3>
+        <ul id="adviceList"></ul>
+      </div>
+
+      <div class="matches">
+        <h3>Capi simili nel catalogo</h3>
+        <div id="matchesBox" class="matchgrid"></div>
+      </div>
+
+      <div class="actions">
+        <button id="saveFav" class="secondary">Salva nei preferiti</button>
+        <button id="resetEval" class="ghost">Nuova valutazione</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOGO -->
+  <section id="view-catalog" class="view">
+    <h1>Catalogo archive</h1>
+    <p class="lead">Capi archive noti con prezzo di mercato indicativo. Cerca per brand o nome.</p>
+    <input id="catalogSearch" type="search" placeholder="Cerca brand, capo..." class="search">
+    <div id="catalogGrid" class="matchgrid"></div>
+  </section>
+
+  <!-- ACCOUNT -->
+  <section id="view-account" class="view">
+    <h1>Account</h1>
+    <div id="authArea"></div>
+    <div id="favArea" class="hidden">
+      <h2>I tuoi preferiti</h2>
+      <div id="favGrid" class="matchgrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Rarità Capo Archive &middot; Progetto di Matthias Dantone &middot; Istituto Tecnico Buonarroti, Trento</p>
+  <p class="small">Prezzi indicativi. Le password sono salvate solo come hash (bcrypt, salt incluso). Nessun segreto nel codice. Privacy: i dati dell'account restano nel tuo browser; puoi esportarli o eliminarli dall'Account.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bcryptjs@2.4.3/dist/bcrypt.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/rarity.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
